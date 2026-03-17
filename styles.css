@@ -1,0 +1,443 @@
+@font-face {
+    font-family: 'Nobnoks Metal';
+    src: url('nobkons-metal.otf') format('opentype');
+}
+
+:root {
+    --primary: #ff0000;
+    --secondary: #8b0000;
+    --bg: #000000;
+    --glass: rgba(139, 0, 0, 0.1);
+    --border: rgba(255, 0, 0, 0.4);
+    --chrome: linear-gradient(135deg, #f0f0f0 0%, #ffffff 25%, #808080 50%, #ffffff 75%, #a0a0a0 100%);
+    --font-heading: 'Nobnoks Metal', 'Impact', sans-serif;
+    --font-ui: 'Courier Prime', monospace;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none !important;
+    /* Hide real cursor */
+}
+
+.custom-cursor {
+    position: fixed;
+    width: 35px;
+    height: auto;
+    pointer-events: none;
+    z-index: 9999;
+    filter: drop-shadow(0 0 8px var(--primary));
+    transform: translate(-2px, -2px);
+    display: none;
+    /* Initially hidden until JS loads */
+}
+
+body.gothic-theme {
+    background-color: var(--bg);
+    background-image: url('img/telaraña.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #fff;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Terminal Overlay */
+.terminal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.terminal-content {
+    width: 100%;
+    max-width: 800px;
+    font-family: var(--font-ui);
+    color: var(--primary);
+    font-size: 1.2rem;
+    line-height: 1.4;
+    text-shadow: 0 0 10px var(--secondary);
+}
+
+.cursor {
+    display: inline-block;
+    width: 10px;
+    height: 20px;
+    background: var(--primary);
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Main UI Elements */
+.cyber-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+    background-image:
+        radial-gradient(circle at 50% 50%, rgba(255, 0, 0, 0.05) 0%, transparent 80%),
+        linear-gradient(rgba(18, 0, 0, 0.3) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 3px;
+}
+
+#spider-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.gothic-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+    position: relative;
+    background: radial-gradient(circle, rgba(139, 0, 0, 0.05), transparent 70%);
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    color: #fff;
+    text-shadow: 3px 3px 0px var(--secondary), 0 0 20px var(--primary);
+}
+
+h1 {
+    font-size: 6rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+h2 {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 1rem;
+}
+
+/* Content Blocks */
+.glass-panel {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    padding: 4rem;
+    border-radius: 40px;
+    margin-bottom: 6rem;
+    position: relative;
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.1);
+}
+
+/* Tribal Background Decorations */
+.tribal-bg {
+    position: absolute;
+    width: 400px;
+    opacity: 0.1;
+    z-index: -1;
+    filter: invert(1) brightness(2);
+    pointer-events: none;
+}
+
+.tb-top-left {
+    top: -50px;
+    left: -100px;
+    transform: rotate(-45deg);
+}
+
+.tb-bottom-right {
+    bottom: -50px;
+    right: -100px;
+    transform: rotate(135deg);
+}
+
+/* Floating GIFs */
+.gif-bg {
+    position: fixed;
+    width: 100px;
+    height: auto;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 1;
+    filter: drop-shadow(0 0 10px var(--primary));
+    animation: float-gif 10s ease-in-out infinite;
+    background-image: url('img/telaraña.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+@keyframes float-gif {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    33% {
+        transform: translate(30px, -50px) rotate(10deg);
+    }
+
+    66% {
+        transform: translate(-20px, 40px) rotate(-10deg);
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--secondary);
+    border: 1px solid var(--primary);
+}
+
+/* CV Layout */
+.sidebar-panel {
+    position: sticky;
+    top: 2rem;
+    z-index: 10;
+}
+
+.skills-list {
+    list-style: none;
+    padding: 0;
+    font-family: var(--font-ui);
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.skills-list li {
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.skills-list li:hover {
+    color: var(--primary);
+    padding-left: 10px;
+    background: linear-gradient(90deg, var(--glass) 0%, transparent 100%);
+}
+
+@media (max-width: 991px) {
+    .sidebar-panel {
+        position: relative;
+        top: 0;
+    }
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 3rem;
+    margin-bottom: 4rem;
+}
+
+/* Pokémon Card / Large Asset */
+.pokemon-large-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    transition: all 0.5s ease;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.05);
+}
+
+.pokemon-large-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 40px rgba(255, 0, 0, 0.3);
+    border-color: var(--primary);
+}
+
+.pokemon-large-card img {
+    height: 250px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 20px var(--primary));
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pokemon-large-card:hover img {
+    transform: scale(1.1) rotate(5deg);
+    filter: drop-shadow(0 0 40px var(--primary));
+}
+
+.pokemon-info {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.pokemon-desc {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #ccc;
+    margin-top: 1rem;
+    font-family: var(--font-body);
+}
+
+/* Tribal Separator */
+.tribal-separator {
+    display: flex;
+    justify-content: center;
+    margin: 5rem 0;
+}
+
+.tribal-separator img {
+    height: 60px;
+    filter: invert(1) drop-shadow(0 0 5px var(--primary));
+    opacity: 0.6;
+}
+
+/* Footer Tribal */
+.footer-tribal {
+    border-top: 2px solid var(--border);
+    padding: 4rem 2rem;
+    text-align: center;
+    background: linear-gradient(to top, #110000, transparent);
+}
+
+.tribal-row {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    opacity: 0.2;
+}
+
+.tribal-row img {
+    height: 80px;
+    filter: invert(1);
+}
+
+/* Animations */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-30px);
+    }
+}
+
+.float {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Type Chart Styles */
+.type-chart-container {
+    overflow-x: auto;
+    margin-top: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.type-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: #fff;
+}
+
+.type-table th,
+.type-table td {
+    border: 1px solid var(--border);
+    padding: 0.5rem;
+    text-align: center;
+    min-width: 40px;
+}
+
+.type-table th {
+    background: var(--secondary);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+.type-table tr:hover {
+    background: rgba(255, 0, 0, 0.1);
+}
+
+.type-table .super-effective {
+    background: rgba(0, 255, 0, 0.2);
+    color: #0f0;
+    font-weight: bold;
+}
+
+.type-table .not-very-effective {
+    background: rgba(255, 0, 0, 0.2);
+    color: #f00;
+}
+
+.type-table .no-effect {
+    background: rgba(100, 100, 100, 0.5);
+    color: #888;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 3rem;
+    }
+
+    .pokemon-large-card img {
+        height: 250px;
+    }
+
+    .glass-panel {
+        padding: 2rem;
+    }
+
+    .type-table {
+        font-size: 0.6rem;
+    }
+}
